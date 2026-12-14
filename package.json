@@ -1,0 +1,45 @@
+{
+  "name": "first-in",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @first-in/web",
+    "worker": "node --env-file-if-exists=.env --import tsx apps/worker/src/index.ts",
+    "demo": "node --import tsx apps/worker/src/demo.ts",
+    "proof:codex": "node --import tsx apps/worker/src/proof.ts",
+    "check": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "build": "npm run build -w @first-in/web",
+    "progress": "node --import tsx scripts/progress.ts",
+    "doctor": "node --env-file-if-exists=.env --import tsx scripts/doctor.ts",
+    "test:api": "node --import tsx scripts/api-check.ts",
+    "test:browser": "node --import tsx scripts/form-check.ts",
+    "gmail:connect": "node --env-file-if-exists=.env --import tsx scripts/gmail-connect.ts",
+    "gmail:sync": "node --env-file-if-exists=.env --import tsx scripts/gmail-sync.ts",
+    "test:live-browser": "node --import tsx scripts/live-check.ts"
+  },
+  "dependencies": {
+    "@fontsource/geist-sans": "^5.2.5",
+    "@supabase/supabase-js": "^2.0.0",
+    "next": "^16.0.0",
+    "pdf-lib": "^1.17.1",
+    "playwright": "^1.58.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@types/node": "^25.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prettier": "^3.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  },
+  "type": "module"
+}

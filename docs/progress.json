@@ -1,0 +1,195 @@
+{
+  "updatedAt": "2026-11-11T23:59:44.387162Z",
+  "currentMilestone": "M2",
+  "nextOutcome": "Connect Supabase and your verified profile, add target company boards, then validate a real employer application in dry-run mode.",
+  "blockers": [
+    {
+      "title": "Connect your Supabase project",
+      "detail": "Create the project, apply migrations, and add the URL, keys, and owner ID to the local .env. Never paste secrets into project progress."
+    },
+    {
+      "title": "Add your verified career profile",
+      "detail": "Complete Setup with your base resume, target roles, locations, and verified achievements."
+    },
+    {
+      "title": "Choose company boards",
+      "detail": "Add Greenhouse or Lever board slugs in Sources. Platform discovery does not certify automatic submission."
+    },
+    {
+      "title": "Verify a real application flow",
+      "detail": "No production submission adapter is certified. Live activation remains blocked until an employer form is dry-run tested and reviewed."
+    },
+    {
+      "title": "Optional: connect Gmail response tracking",
+      "detail": "Configure your Google Desktop OAuth client locally, then run npm run gmail:connect. Google consent and live validation are still pending."
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Architecture & structure",
+      "description": "A clear foundation, safe defaults, and a visible delivery checklist.",
+      "tasks": [
+        {
+          "id": "architecture",
+          "title": "Workspace, contracts, and architecture decisions",
+          "status": "verified",
+          "evidence": [
+            "TypeScript check and production Next.js build pass. See docs/architecture/README.md."
+          ]
+        },
+        {
+          "id": "database",
+          "title": "Supabase migrations, access policies, and queue contracts",
+          "status": "verified",
+          "evidence": [
+            "Migration, RLS, queue deduplication, and owner leasing pass in embedded PostgreSQL with Supabase shims. Real deployment still pending."
+          ]
+        },
+        {
+          "id": "progress",
+          "title": "Project progress screen and generated checklist",
+          "status": "verified",
+          "evidence": [
+            "Dashboard inspected; PROGRESS.md generated from this manifest."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Subscription & resume proof",
+      "description": "Use ChatGPT Plus through Codex to produce a grounded resume.",
+      "tasks": [
+        {
+          "id": "codex",
+          "title": "Subscription-backed structured output",
+          "status": "verified",
+          "evidence": [
+            "Actual signed-in Codex CLI returned schema-valid match and verified fact IDs. Evidence: .runtime/proof/result.json."
+          ]
+        },
+        {
+          "id": "resume",
+          "title": "Verified-fact PDF rendering and fixture pipeline",
+          "status": "verified",
+          "evidence": [
+            "PDF rendering/pagination tests pass. One-page subscription proof visually inspected."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Discovery & tracking",
+      "description": "Connect boards, qualify fresh roles, and keep application history.",
+      "tasks": [
+        {
+          "id": "connectors",
+          "title": "Discovery parsing, deduplication, and publication-time validation",
+          "status": "verified",
+          "evidence": [
+            "Greenhouse/Lever payload parsing, duplicate detection, and exact JobPosting datePosted tests pass. No real board certified."
+          ]
+        },
+        {
+          "id": "tracker",
+          "title": "Fixture application tracker, timeline, search, and board",
+          "status": "verified",
+          "evidence": [
+            "Browser: fixture application, detail timeline, table search, and board verified. API: pause, PDF response, and guards pass."
+          ]
+        },
+        {
+          "id": "supabase_live",
+          "title": "Validate against your Supabase project",
+          "status": "blocked",
+          "evidence": [],
+          "blocker": "Supabase project credentials and owner account are not configured."
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Application dry run",
+      "description": "Inspect a prepared application before allowing submissions.",
+      "tasks": [
+        {
+          "id": "dryrun",
+          "title": "Controlled-form browser safety tests",
+          "status": "verified",
+          "evidence": [
+            "npm run test:browser: controlled form fill/upload, missing required answer, autosave and accidental-submit blocking pass."
+          ]
+        },
+        {
+          "id": "real_form",
+          "title": "Verify a selected employer form with your profile",
+          "status": "blocked",
+          "evidence": [],
+          "blocker": "Requires your profile and a selected target form."
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Controlled live applications",
+      "description": "Confirmed submissions with limits, pause, and recovery.",
+      "tasks": [
+        {
+          "id": "reservation",
+          "title": "SQL reservation and activation guards (controlled tests)",
+          "status": "verified",
+          "evidence": [
+            "Both migrations pass embedded PostgreSQL checks with Supabase shims: owner RLS, daily cap, pause, employer-specific approval, revocation, and profile-change deactivation. Actual Supabase deployment pending."
+          ]
+        },
+        {
+          "id": "coordinator",
+          "title": "Submission coordinator and crash reconciliation (controlled tests)",
+          "status": "verified",
+          "evidence": [
+            "Worker is wired to the tested coordinator and Lever browser adapter. Controlled browser tests cover no preparation submission, one submit, confirmation receipt recovery, approved answers, and changed-form rejection. Real employer validation pending."
+          ]
+        },
+        {
+          "id": "live",
+          "title": "Certified production submission and reconciliation",
+          "status": "blocked",
+          "evidence": [],
+          "blocker": "Implementation complete for reviewed Lever forms; requires your Supabase project, profile, real dry run, employer-specific recipe and explicit activation."
+        }
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Coverage & responses",
+      "description": "Expand platform coverage and connect application emails.",
+      "tasks": [
+        {
+          "id": "coverage",
+          "title": "Assess the eight additional job platforms",
+          "status": "not_started",
+          "evidence": [
+            "Only Greenhouse/Lever discovery and Lever preparation/submission are implemented. The eight additional platforms remain unimplemented; no support claim is made."
+          ]
+        },
+        {
+          "id": "email_matching",
+          "title": "Read-only Gmail connector, matching, and response review",
+          "status": "verified",
+          "evidence": [
+            "Matching tests cover exact association, ambiguity, manual overrides, quoted history, and multipart decoding. OAuth/read code implemented; live connection not yet tested."
+          ]
+        },
+        {
+          "id": "gmail",
+          "title": "Authorize and validate Gmail with your account",
+          "status": "blocked",
+          "evidence": [],
+          "blocker": "Requires a Google Desktop OAuth client and your read-only consent. No email has been accessed."
+        }
+      ]
+    }
+  ]
+}
